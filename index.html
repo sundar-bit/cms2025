@@ -1663,6 +1663,90 @@
             </div>
         </div>
     </header>
+    <!-- Today's concerts ticker (2026-27): 6 AM to 10 PM, India time; injected by 2026/tools/build-site.js -->
+    <style>
+        .today-ticker { display: flex; align-items: stretch; background: var(--deep-maroon); color: var(--cream);
+            border-bottom: 2px solid var(--gold); font-size: 15px; line-height: 1.4; overflow: hidden; }
+        .today-ticker[hidden] { display: none; }
+        .today-ticker-label { flex: 0 0 auto; background: var(--gold); color: var(--deep-maroon); font-weight: 700;
+            padding: 8px 14px; white-space: nowrap; display: flex; align-items: center; gap: 6px; z-index: 1; }
+        .today-ticker-window { flex: 1 1 auto; overflow: hidden; position: relative; cursor: pointer; }
+        .today-ticker-track { display: inline-flex; white-space: nowrap; padding: 8px 0; will-change: transform;
+            animation: today-ticker-move var(--ticker-duration, 120s) linear infinite; }
+        .today-ticker-window:hover .today-ticker-track,
+        .today-ticker.paused .today-ticker-track { animation-play-state: paused; }
+        .today-ticker-item { padding: 0 22px; border-right: 1px solid rgba(212, 175, 55, 0.5); }
+        .today-ticker-item b { color: var(--bright-gold); font-weight: 700; }
+        .today-ticker-item .tt-genre { color: #FFE9B0; }
+        .today-ticker-item.tt-past { opacity: 0.6; }
+        @keyframes today-ticker-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .today-ticker-window { overflow-x: auto; }
+            .today-ticker-track { animation: none; }
+        }
+        @media (max-width: 768px) {
+            .today-ticker { font-size: 14px; }
+            .today-ticker-label { padding: 8px 10px; }
+            .today-ticker-label .tt-long { display: none; }
+        }
+    </style>
+    <div class="today-ticker" id="today-ticker" hidden aria-label="Today's concerts">
+        <div class="today-ticker-label"><span class="tt-long">Today's concerts</span><span id="today-ticker-date"></span></div>
+        <div class="today-ticker-window" id="today-ticker-window" title="Tap or hover to pause">
+            <div class="today-ticker-track" id="today-ticker-track"></div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        // Dates and times are always India time (Asia/Kolkata), whatever the visitor's device zone
+        const istNow = () => {
+            const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit',
+                day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+            const v = t => p.find(x => x.type === t).value;
+            return { date: v('year') + '-' + v('month') + '-' + v('day'), mins: +v('hour') * 60 + +v('minute') };
+        };
+        const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const time = t => (t || '').replace(/^0/, '');
+        let shownDate = null;
+
+        function build() {
+            const now = istNow();
+            if (now.date === shownDate) return markPast(now.mins);
+            shownDate = now.date;
+            const box = document.getElementById('today-ticker');
+            const todays = events.filter(e => e.date === now.date && e.time_sort >= 360 && e.time_sort <= 1320)
+                .sort((a, b) => a.time_sort - b.time_sort);
+            if (!todays.length) { box.hidden = true; return; }
+            const items = todays.map(e => {
+                const place = [getVenueLocName(e.venue_loc), getPlaceName(e.venue_loc)].filter(Boolean).join(', ');
+                return '<span class="today-ticker-item" data-mins="' + e.time_sort + '"><b>' + esc(time(e.time_start)) + '</b> · '
+                    + esc(e.main_artist) + ' · <span class="tt-genre">' + esc(getGenreName(e.genre)) + '</span> · '
+                    + esc(getVenueName(e.sabha || e.venue)) + (place ? ' · ' + esc(place) : '') + '</span>';
+            }).join('');
+            const track = document.getElementById('today-ticker-track');
+            track.innerHTML = items + items;   // two copies, so the loop is seamless
+            const d = new Date(now.date + 'T00:00:00');
+            document.getElementById('today-ticker-date').textContent =
+                d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+            box.hidden = false;
+            // Same reading speed whatever the number of concerts: about 70 pixels a second
+            requestAnimationFrame(() => track.style.setProperty('--ticker-duration', Math.max(20, track.scrollWidth / 2 / 70) + 's'));
+            markPast(now.mins);
+        }
+        // Concerts that started over two hours ago are dimmed, not removed
+        function markPast(mins) {
+            document.querySelectorAll('#today-ticker-track .today-ticker-item').forEach(el =>
+                el.classList.toggle('tt-past', +el.dataset.mins < mins - 120));
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            try { build(); } catch (err) { console.warn('Today ticker:', err); }
+            document.getElementById('today-ticker-window').addEventListener('click', () =>
+                document.getElementById('today-ticker').classList.toggle('paused'));
+            setInterval(() => { try { build(); } catch (err) {} }, 5 * 60 * 1000);   // rolls over at midnight
+        });
+    })();
+    </script>
+
 
     
 
