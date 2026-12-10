@@ -1696,6 +1696,40 @@
             <div class="today-ticker-track" id="today-ticker-track"></div>
         </div>
     </div>
+    <!-- Second strip: who supports the site + sponsor invitation -->
+    <style>
+        .support-ticker { display: flex; align-items: stretch; background: var(--ivory); color: var(--deep-maroon);
+            border-bottom: 1px solid var(--gold); font-size: 14px; line-height: 1.4; overflow: hidden; }
+        .support-ticker-label { flex: 0 0 auto; background: var(--maroon); color: var(--bright-gold); font-weight: 700;
+            padding: 6px 14px; white-space: nowrap; display: flex; align-items: center; z-index: 1; }
+        .support-ticker .today-ticker-track { padding: 6px 0; animation-duration: var(--ticker-duration, 60s); }
+        .support-ticker-item { padding: 0 28px; }
+        .support-ticker-item b { color: var(--maroon); }
+        .support-ticker-item a { color: var(--temple-red); font-weight: 700; text-decoration: underline; }
+        @media (max-width: 768px) { .support-ticker { font-size: 13px; } .support-ticker-label { padding: 6px 10px; } }
+    </style>
+    <div class="support-ticker today-ticker" id="support-ticker" aria-label="Site support and sponsorship">
+        <div class="support-ticker-label">Supported by</div>
+        <div class="today-ticker-window" id="support-ticker-window" title="Tap or hover to pause">
+            <div class="today-ticker-track" id="support-ticker-track"></div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const item = '<span class="support-ticker-item">This website is developed and supported by <b>Suraja Technologies</b> and <b>Jignyashika Consulting</b></span>'
+            + '<span class="support-ticker-item">✦ Sponsors are welcome to place their name here — '
+            + '<a href="https://wa.me/919840923764?text=' + encodeURIComponent('Sponsorship enquiry - karnatikbuzz.com') + '" target="_blank" rel="noopener">WhatsApp +91 98409 23764</a> ✦</span>';
+        document.addEventListener('DOMContentLoaded', function () {
+            const track = document.getElementById('support-ticker-track');
+            track.innerHTML = item.repeat(4);   // two copies per half, so the loop is seamless on wide screens too
+            requestAnimationFrame(() => track.style.setProperty('--ticker-duration', Math.max(20, track.scrollWidth / 2 / 60) + 's'));
+            document.getElementById('support-ticker-window').addEventListener('click', e => {
+                if (e.target.closest('a')) return;   // let the WhatsApp link open
+                document.getElementById('support-ticker').classList.toggle('paused');
+            });
+        });
+    })();
+    </script>
     <script>
     (function () {
         // Dates and times are always India time (Asia/Kolkata), whatever the visitor's device zone
