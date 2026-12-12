@@ -1780,6 +1780,50 @@
         });
     })();
     </script>
+    <!-- Today's Quiz strip: question of the day (India time); yesterday's answer shown the next day. Data from 2026/data/quiz-2026.tsv -->
+    <style>
+        .quiz-strip { display: flex; align-items: stretch; background: #FFF4D6; color: var(--deep-maroon);
+            border-bottom: 2px solid var(--gold); font-size: 15px; line-height: 1.45; }
+        .quiz-strip[hidden] { display: none; }
+        .quiz-strip-label { flex: 0 0 auto; background: var(--temple-red); color: #fff; font-weight: 700;
+            padding: 8px 14px; white-space: nowrap; display: flex; align-items: center; }
+        .quiz-strip-body { flex: 1 1 auto; padding: 8px 14px; }
+        .quiz-strip-q { font-weight: 700; }
+        .quiz-strip-how { font-size: 13px; color: var(--maroon); margin-top: 2px; }
+        .quiz-strip-prev { font-size: 13px; margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--gold); }
+        @media (max-width: 768px) { .quiz-strip { font-size: 14px; flex-direction: column; } .quiz-strip-label { padding: 5px 10px; } .quiz-strip-body { padding: 6px 10px; } }
+    </style>
+    <div class="quiz-strip" id="quiz-strip" hidden aria-label="Today's quiz">
+        <div class="quiz-strip-label">🎵 Today's Quiz</div>
+        <div class="quiz-strip-body">
+            <div class="quiz-strip-q" id="quiz-strip-q"></div>
+            <div class="quiz-strip-how">The answer is on this site. Find it and reply in the KarnatikBuzz WhatsApp group. The answer appears here tomorrow.</div>
+            <div class="quiz-strip-prev" id="quiz-strip-prev" hidden></div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const quiz = [{"date":"2026-12-12","question":"What is the theme of this year's Lecdem Mela at the Tagore NDFC Auditorium (Adyar Music College campus)?","answer":"Manodharma (Lecdem Mela 2026 by Sruti & The Music Forum, 15-16 Dec)"}];
+        const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const istDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());   // YYYY-MM-DD
+        function show() {
+            const today = istDate();
+            const q = quiz.find(x => x.date === today);
+            const prev = quiz.filter(x => x.date < today).pop();   // latest earlier question: its answer is now public
+            const box = document.getElementById('quiz-strip');
+            if (!q && !prev) { box.hidden = true; return; }
+            document.getElementById('quiz-strip-q').textContent = q ? q.question : 'No quiz today. Look out for tomorrow\'s question!';
+            const p = document.getElementById('quiz-strip-prev');
+            if (prev) { p.innerHTML = '<b>Previous quiz:</b> ' + esc(prev.question) + ' <b>Answer:</b> ' + esc(prev.answer); p.hidden = false; }
+            else p.hidden = true;
+            box.hidden = false;
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            try { show(); } catch (err) { console.warn('Quiz strip:', err); }
+            setInterval(() => { try { show(); } catch (err) {} }, 5 * 60 * 1000);   // rolls over at midnight IST
+        });
+    })();
+    </script>
 
 
     
