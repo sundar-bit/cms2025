@@ -1780,25 +1780,27 @@
         });
     })();
     </script>
-    <!-- Today's Quiz strip: question of the day (India time); yesterday's answer shown the next day. Data from 2026/data/quiz-2026.tsv -->
+    <!-- Today's Quiz ticker: question of the day (India time) and the previous answer; same look as the rows above. Data from 2026/data/quiz-2026.tsv -->
     <style>
-        .quiz-strip { display: flex; align-items: stretch; background: #FFF4D6; color: var(--deep-maroon);
-            border-bottom: 2px solid var(--gold); font-size: 15px; line-height: 1.45; }
-        .quiz-strip[hidden] { display: none; }
-        .quiz-strip-label { flex: 0 0 auto; background: var(--temple-red); color: #fff; font-weight: 700;
-            padding: 8px 14px; white-space: nowrap; display: flex; align-items: center; }
-        .quiz-strip-body { flex: 1 1 auto; padding: 8px 14px; }
-        .quiz-strip-q { font-weight: 700; }
-        .quiz-strip-how { font-size: 13px; color: var(--maroon); margin-top: 2px; }
-        .quiz-strip-prev { font-size: 13px; margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--gold); }
-        @media (max-width: 768px) { .quiz-strip { font-size: 14px; flex-direction: column; } .quiz-strip-label { padding: 5px 10px; } .quiz-strip-body { padding: 6px 10px; } }
+        .quiz-ticker { background: #FFF4D6; color: var(--deep-maroon); }
+        .quiz-ticker .today-ticker-label { background: var(--temple-red); color: #fff; }
+        .quiz-ticker-item { padding: 0 22px; border-right: 1px solid rgba(160, 30, 30, 0.35); }
+        .quiz-ticker-item b { color: var(--temple-red); }
+        /* All three rows: same height and same label width, so the labels line up */
+        .today-ticker-label, .support-ticker-label { box-sizing: border-box; width: 230px; justify-content: center; }
+        .support-ticker { font-size: 15px; }
+        .support-ticker-label { padding: 8px 14px; }
+        .support-ticker .today-ticker-track { padding: 8px 0; }
+        @media (max-width: 768px) {
+            .today-ticker-label, .support-ticker-label { width: 118px; padding: 8px 6px; }
+            .support-ticker { font-size: 14px; }
+            .today-ticker-label .tq-long { display: none; }
+        }
     </style>
-    <div class="quiz-strip" id="quiz-strip" hidden aria-label="Today's quiz">
-        <div class="quiz-strip-label">🎵 Today's Quiz</div>
-        <div class="quiz-strip-body">
-            <div class="quiz-strip-q" id="quiz-strip-q"></div>
-            <div class="quiz-strip-how">The answer is on this site. Find it and reply in the KarnatikBuzz WhatsApp group. The answer appears here tomorrow.</div>
-            <div class="quiz-strip-prev" id="quiz-strip-prev" hidden></div>
+    <div class="quiz-ticker today-ticker" id="quiz-ticker" hidden aria-label="Today's quiz">
+        <div class="today-ticker-label"><span>🎵</span><span class="tq-long">Today's</span><span>Quiz</span></div>
+        <div class="today-ticker-window" id="quiz-ticker-window" title="Tap or hover to pause">
+            <div class="today-ticker-track" id="quiz-ticker-track"></div>
         </div>
     </div>
     <script>
@@ -1806,20 +1808,28 @@
         const quiz = [{"date":"2026-12-12","question":"What is the theme of this year's Lecdem Mela at the Tagore NDFC Auditorium (Adyar Music College campus)?","answer":"Manodharma (Lecdem Mela 2026 by Sruti & The Music Forum, 15-16 Dec)"}];
         const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const istDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());   // YYYY-MM-DD
+        let shown = null;
         function show() {
             const today = istDate();
+            if (today === shown) return;
+            shown = today;
             const q = quiz.find(x => x.date === today);
             const prev = quiz.filter(x => x.date < today).pop();   // latest earlier question: its answer is now public
-            const box = document.getElementById('quiz-strip');
+            const box = document.getElementById('quiz-ticker');
             if (!q && !prev) { box.hidden = true; return; }
-            document.getElementById('quiz-strip-q').textContent = q ? q.question : 'No quiz today. Look out for tomorrow\'s question!';
-            const p = document.getElementById('quiz-strip-prev');
-            if (prev) { p.innerHTML = '<b>Previous quiz:</b> ' + esc(prev.question) + ' <b>Answer:</b> ' + esc(prev.answer); p.hidden = false; }
-            else p.hidden = true;
+            const it = h => '<span class="quiz-ticker-item">' + h + '</span>';
+            const items = (q ? it('<b>Q:</b> ' + esc(q.question)) : it('No quiz today. Look out for tomorrow\'s question!'))
+                + it('The answer is on this site. Find it and reply in the KarnatikBuzz WhatsApp group.')
+                + (prev ? it('<b>Previous quiz:</b> ' + esc(prev.question) + ' <b>Answer:</b> ' + esc(prev.answer)) : '');
+            const track = document.getElementById('quiz-ticker-track');
+            track.innerHTML = items + items;   // two copies, so the loop is seamless
             box.hidden = false;
+            requestAnimationFrame(() => track.style.setProperty('--ticker-duration', Math.max(20, track.scrollWidth / 2 / 70) + 's'));
         }
         document.addEventListener('DOMContentLoaded', function () {
-            try { show(); } catch (err) { console.warn('Quiz strip:', err); }
+            try { show(); } catch (err) { console.warn('Quiz ticker:', err); }
+            document.getElementById('quiz-ticker-window').addEventListener('click', () =>
+                document.getElementById('quiz-ticker').classList.toggle('paused'));
             setInterval(() => { try { show(); } catch (err) {} }, 5 * 60 * 1000);   // rolls over at midnight IST
         });
     })();
