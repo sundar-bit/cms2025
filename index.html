@@ -956,6 +956,30 @@
         .column-filters-table th:nth-child(8) { width: 140px; }
         .column-filters-table th:nth-child(9) { width: 55px; }
         .column-filters-table th:nth-child(10) { width: 50px; }
+        .column-filters-table th { vertical-align: bottom; }
+        .filter-search {
+            width: 100%; box-sizing: border-box; margin-bottom: 4px; padding: 4px 4px;
+            font-size: 0.75rem; border: 1px solid rgba(212,175,55,0.3); border-radius: 4px;
+            background: #fffdf5; font-family: inherit;
+        }
+        .filter-search:focus { outline: none; border-color: var(--gold); }
+        .city-filter-select { margin-right: 6px; }
+        .map-link { text-decoration: none; white-space: nowrap; margin-left: 3px; font-size: 0.85em; }
+        .map-link:hover { text-decoration: underline; }
+        /* Fold the filter row to the screen width on smaller screens */
+        @media (max-width: 1100px) {
+            .column-filters-container { padding: 10px 12px 0 12px; }
+            .column-filters-table, .column-filters-table tbody, .column-filters-table tr { display: block; }
+            .column-filters-table tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+            .column-filters-table th { display: block; width: calc(33.333% - 4px) !important; box-sizing: border-box; padding: 0 !important; }
+            .column-filters-table th:nth-child(8), .column-filters-table th:nth-child(10) { display: none; }
+            .column-filters-table { border-radius: 8px; }
+        }
+        @media (max-width: 560px) {
+            .column-filters-table th { width: calc(50% - 3px) !important; }
+            .column-filter { font-size: 0.85rem; padding: 6px 2px; }
+            .filter-search { font-size: 0.85rem; padding: 5px; }
+        }
 
         .events-table {
             table-layout: fixed;
@@ -1657,7 +1681,10 @@
                 </button>
             </div>
             <div class="stat-item date-filter-item">
-                <select id="date-filter" class="date-filter-select" onchange="filterByDate(this.value)">
+                <select id="city-filter" class="date-filter-select city-filter-select" title="City" aria-label="City">
+                    <option value="Chennai" selected>Chennai</option>
+                </select>
+                <select id="date-filter" class="date-filter-select" onchange="filterByDate(this.value)" aria-label="Date">
                     <option value="">Filter by Date</option>
                 </select>
             </div>
@@ -1852,12 +1879,12 @@
         <table class="column-filters-table">
             <tr>
                 <th><select id="filter-time" class="column-filter"><option value="">All Times</option></select></th>
-                <th><select id="filter-sabha-col" class="column-filter"><option value="">All Sabhas</option></select></th>
-                <th><select id="filter-festival" class="column-filter"><option value="">All Festivals</option></select></th>
-                <th><select id="filter-venue" class="column-filter"><option value="">All Venues</option></select></th>
+                <th><input type="search" class="filter-search" data-for="filter-sabha-col" placeholder="Type sabha…" aria-label="Type sabha…" autocomplete="off"><select id="filter-sabha-col" class="column-filter"><option value="">All Sabhas</option></select></th>
+                <th><input type="search" class="filter-search" data-for="filter-festival" placeholder="Type festival…" aria-label="Type festival…" autocomplete="off"><select id="filter-festival" class="column-filter"><option value="">All Festivals</option></select></th>
+                <th><input type="search" class="filter-search" data-for="filter-venue" placeholder="Type venue…" aria-label="Type venue…" autocomplete="off"><select id="filter-venue" class="column-filter"><option value="">All Venues</option></select></th>
                 <th><select id="filter-place" class="column-filter"><option value="">All Areas</option></select></th>
                 <th><select id="filter-genre-col" class="column-filter"><option value="">All Genres</option></select></th>
-                <th><select id="filter-artist" class="column-filter"><option value="">All Artists</option></select></th>
+                <th><input type="search" class="filter-search" data-for="filter-artist" placeholder="Type artist…" aria-label="Type artist…" autocomplete="off"><select id="filter-artist" class="column-filter"><option value="">All Artists</option></select></th>
                 <th><select id="filter-details" class="column-filter"><option value="">All Details</option></select></th>
                 <th><select id="filter-entry" class="column-filter"><option value="">All Entry</option></select></th>
                 <th></th>
@@ -1925,7 +1952,7 @@
 
     <script>
         // All events data
-        const events = [
+        const events = window.events_all = [
             {date: "2026-10-31",day: "Saturday",time_start: "02:30 PM",time_end: "",time_sort: 870,sabha: "carnatica-spss",genre: "special",main_artist: "Dr. Sudha Raja's Sargam Choir",accompanists: "",is_ticketed: false,venue_loc: "ngs-main",festival: "Bharat Sangeet Utsav 2026",details: "\"Bharatam\", a tribute to Mother India"},
             {date: "2026-10-31",day: "Saturday",time_start: "03:15 PM",time_end: "",time_sort: 915,sabha: "carnatica-spss",genre: "special",main_artist: "Dr. Nithyasree Mahadevan & Amrit Narayanan",accompanists: "Lavanya Sundararaman, Dr. Niranjana Srinivasan, Rithuu Rajendran, Neyveli Dr. Rajalakshmi, Sri Sri Sisters (Sriya Srinivas & Sreeja Srinivas) and GCMA \"CAR\" students; B. Raghavendra Rao (Violin), Burra Sriram (Mridangam), V. G. Vigneswar (Keys), N. Sundar (Tabla & Morsing)",is_ticketed: false,venue_loc: "ngs-main",festival: "Bharat Sangeet Utsav 2026",details: "Grand inaugural concert by the Art of Living bhajan jamming team (led by Amrit Narayanan) and the GCMA \"CAR\" team (led by Dr. Nithyasree Mahadevan)"},
             {date: "2026-10-31",day: "Saturday",time_start: "05:50 PM",time_end: "",time_sort: 1070,sabha: "carnatica-spss",genre: "special",main_artist: "Inauguration",accompanists: "",is_ticketed: false,venue_loc: "ngs-main",festival: "Bharat Sangeet Utsav 2026",details: "Chief guest Dr. Nalli Kuppusami Chetti (Chairman, Nalli Silks); guest of honour Sreekanth Narashiman (Secretary, Meenakshi Sundararajan Group of Institutions)"},
@@ -5091,6 +5118,16 @@
             return abbrs[venueName] || venueName.substring(0, 8);
         }
 
+        // Google Maps search link for a venue
+        function getMapLink(venueLoc) {
+            if (!venueLoc || venueLoc === 'online') return '';
+            const name = getVenueLocName(venueLoc);
+            if (!name || /online/i.test(name)) return '';
+            const area = getPlaceName(venueLoc) || '';
+            const q = name + (area && !name.includes(area) ? ', ' + area : '') + ', Chennai';
+            return '<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener" title="Open ' + name.replace(/"/g, '&quot;') + ' in Google Maps" aria-label="Open in Google Maps">📍</a>';
+        }
+
         function getVenueLocName(venueLoc) {
             const venueNames = {
                 'my-bungalow': "My Bungalow, 40 Eldams Road",
@@ -5509,7 +5546,7 @@
                                     <td class="col-time">${timeDisplay}</td>
                                     <td class="col-sabha"><span class="badge badge-small ${getVenueBadgeClass(event.sabha || event.venue)}">${getVenueName(event.sabha || event.venue)}</span></td>
                                     <td class="col-festival">${event.festival || getFestivalName(event.sabha || event.venue, event.genre)}</td>
-                                    <td class="col-venue">${getVenueLocName(event.venue_loc)}</td>
+                                    <td class="col-venue">${getVenueLocName(event.venue_loc)}${getMapLink(event.venue_loc)}</td>
                                     <td class="col-place">${getPlaceName(event.venue_loc)}</td>
                                     <td class="col-genre"><span class="badge badge-small ${getGenreBadgeClass(event.genre)}">${getGenreName(event.genre)}</span></td>
                                     <td class="col-artist">${event.main_artist}</td>
@@ -5543,7 +5580,7 @@
                                 <div class="mobile-card-artist">${event.main_artist}</div>
                                 ${event.accompanists ? `<div class="mobile-card-accompanists">${event.accompanists}</div>` : ''}
                                 <div class="mobile-card-footer">
-                                    <span class="mobile-card-venue">${getVenueName(event.sabha || event.venue)} • ${getPlaceName(event.venue_loc) || ''}</span>
+                                    <span class="mobile-card-venue">${getVenueName(event.sabha || event.venue)} • ${getPlaceName(event.venue_loc) || ''}${getMapLink(event.venue_loc) ? ' ' + getMapLink(event.venue_loc).replace('>📍<', '>📍 Map<') : ''}</span>
                                     <button class="bookmark-btn mobile-card-bookmark ${isBookmarked(eventId) ? 'bookmarked' : ''}" onclick="toggleBookmark('${eventId}', this)">${isBookmarked(eventId) ? '★' : '☆'}</button>
                                 </div>
                             </div>
@@ -6016,6 +6053,8 @@
         ];
 
         function populateColumnFilters() { try {
+            const selDate = document.getElementById('date-filter')?.value || '';
+            const events = selDate ? window.events_all.filter(e => e.date === selDate) : window.events_all;
             const times = [...new Set(events.map(e => formatTimeWithZero(e.time_start)))].filter(t => t).sort((a, b) => {
                 // Convert to 24-hour format for proper chronological sorting
                 const toMinutes = (t) => {
@@ -6031,16 +6070,9 @@
                 };
                 return toMinutes(a) - toMinutes(b);
             });
-            // Sort sabhas by chronological order (founding year seniority)
-            const sabhas = [...new Set(events.map(e => e.sabha))].sort((a, b) => {
-                const indexA = sabhaChronologicalOrder.indexOf(a);
-                const indexB = sabhaChronologicalOrder.indexOf(b);
-                // If not in list, put at end alphabetically
-                if (indexA === -1 && indexB === -1) return a.localeCompare(b);
-                if (indexA === -1) return 1;
-                if (indexB === -1) return -1;
-                return indexA - indexB;
-            });
+            // Sabhas in alphabetical order of their names
+            const sabhas = [...new Set(events.map(e => e.sabha))].sort((a, b) =>
+                (getSabhaDisplayName(a) || a).localeCompare(getSabhaDisplayName(b) || b));
             // Sort festivals by corresponding sabha chronological order
             const festivalSabhaMap = {};
             events.forEach(e => {
@@ -6048,16 +6080,8 @@
                 const festName = e.festival || getFestivalName(e.sabha);
                 if (festName && !festivalSabhaMap[festName]) festivalSabhaMap[festName] = e.sabha;
             });
-            const festivals = [...new Set(events.map(e => e.festival || getFestivalName(e.sabha)).filter(f => f))].sort((a, b) => {
-                const sabhaA = festivalSabhaMap[a];
-                const sabhaB = festivalSabhaMap[b];
-                const indexA = sabhaChronologicalOrder.indexOf(sabhaA);
-                const indexB = sabhaChronologicalOrder.indexOf(sabhaB);
-                if (indexA === -1 && indexB === -1) return a.localeCompare(b);
-                if (indexA === -1) return 1;
-                if (indexB === -1) return -1;
-                return indexA - indexB;
-            });
+            const festivals = [...new Set(events.map(e => e.festival || getFestivalName(e.sabha)).filter(f => f))]
+                .sort((a, b) => a.replace(/^\d+(st|nd|rd|th)\s+/i, '').localeCompare(b.replace(/^\d+(st|nd|rd|th)\s+/i, '')));
             // Venues and places sorted alphabetically by display name
             const venueLocCodes = [...new Set(events.map(e => e.venue_loc))];
             const venues = venueLocCodes.sort((a, b) => {
@@ -6066,7 +6090,7 @@
                 return nameA.localeCompare(nameB);
             });
             // Deduplicate places by display name (multiple venues can be in same area)
-            const placeNames = [...new Set(events.map(e => getPlaceName(e.venue_loc || e.venue)).filter(p => p))].sort();
+            const placeNames = [...new Set(events.map(e => getPlaceName(e.venue_loc || e.venue)).filter(p => p))].sort((a, b) => a.localeCompare(b));
             // Deduplicate genres by display name (e.g., 'lecture' and 'lecdem' both show as 'Lec-Dem')
             const genreMap = {};
             events.forEach(e => {
@@ -6076,7 +6100,7 @@
                 }
             });
             const genres = Object.values(genreMap).sort((a, b) => getGenreDisplayName(a).localeCompare(getGenreDisplayName(b)));
-            const artists = [...new Set(events.map(e => e.main_artist))].filter(a => a).sort();
+            const artists = [...new Set(events.map(e => e.main_artist))].filter(a => a).sort((a, b) => a.localeCompare(b));
 
             fillSelect('filter-time', times, null);
             fillSelect('filter-sabha-col', sabhas, getSabhaDisplayName);
@@ -6106,14 +6130,40 @@
                 'filter-entry': 'All Entry',
                 'filter-details': 'All Details'
             };
-            select.innerHTML = '<option value="">' + (defaultTexts[id] || 'All') + '</option>';
-            values.forEach(v => {
+            select._allOptions = values.map(v => [v, displayFn ? displayFn(v) : v]);
+            select._defaultText = defaultTexts[id] || 'All';
+            const box = document.querySelector('.filter-search[data-for="' + id + '"]');
+            renderSelectOptions(select, box ? box.value : '', currentVal);
+        }
+
+        function renderSelectOptions(select, query, keepVal) {
+            const q = (query || '').trim().toLowerCase();
+            const list = (select._allOptions || []).filter(([v, t]) => !q || String(t).toLowerCase().includes(q));
+            select.innerHTML = '<option value="">' + (q ? list.length + ' match' + (list.length === 1 ? '' : 'es') : select._defaultText) + '</option>';
+            list.forEach(([v, t]) => {
                 const opt = document.createElement('option');
                 opt.value = v;
-                opt.textContent = displayFn ? displayFn(v) : v;
+                opt.textContent = t;
                 select.appendChild(opt);
             });
-            select.value = currentVal;
+            select.value = keepVal || '';
+            if (select.selectedIndex < 0) select.value = '';
+        }
+
+        function setupFilterSearchBoxes() {
+            document.querySelectorAll('.filter-search').forEach(box => {
+                const select = document.getElementById(box.dataset.for);
+                if (!select) return;
+                box.addEventListener('input', () => {
+                    const before = select.value;
+                    renderSelectOptions(select, box.value, before);
+                    // One match: pick it straight away
+                    if (box.value.trim() && select._allOptions && select.options.length === 2) {
+                        select.selectedIndex = 1;
+                    }
+                    if (select.value !== before) filterEvents();
+                });
+            });
         }
 
         function setupColumnFilterListeners() {
@@ -6122,6 +6172,7 @@
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('change', filterEvents);
             });
+            setupFilterSearchBoxes();
         }
 
 function filterEvents() {
@@ -6141,8 +6192,10 @@ function filterEvents() {
             const colArtistFilter = document.getElementById('filter-artist')?.value || '';
             const colEntryFilter = document.getElementById('filter-entry')?.value || '';
             const colDetailsFilter = document.getElementById('filter-details')?.value || '';
+            const colDateFilter = document.getElementById('date-filter')?.value || '';
 
             let filtered = events.filter(event => {
+                if (colDateFilter && event.date !== colDateFilter) return false;
                 // Sabha filter (handles both sabha: and venue: fields)
                 const eventSabha = event.sabha || event.venue;
                 if (sabhaFilter !== 'all' && eventSabha !== sabhaFilter) return false;
@@ -6171,11 +6224,11 @@ function filterEvents() {
                 if (colTimeFilter && event.time_start !== colTimeFilter) return false;
                 if (colSabhaFilter && event.sabha !== colSabhaFilter) return false;
                 if (colFestivalFilter && (event.festival || getFestivalName(event.sabha)) !== colFestivalFilter) return false;
-                if (colVenueFilter && getVenueName(event.venue_loc) !== colVenueFilter) return false;
+                if (colVenueFilter && event.venue_loc !== colVenueFilter) return false;
                 if (colPlaceFilter && getPlaceName(event.venue_loc || event.venue) !== colPlaceFilter) return false;
                 if (colGenreFilter && getGenreDisplayName(event.genre) !== getGenreDisplayName(colGenreFilter)) return false;
                 if (colArtistFilter && event.main_artist !== colArtistFilter) return false;
-                if (colDetailsFilter && e.accompanists && !e.accompanists.includes(colDetailsFilter)) return false;
+                if (colDetailsFilter && event.accompanists && !event.accompanists.includes(colDetailsFilter)) return false;
                 if (colEntryFilter) {
                     if (colEntryFilter === 'Ticketed' && !event.is_ticketed) return false;
                     if (colEntryFilter === 'Free' && event.is_ticketed) return false;
@@ -6287,42 +6340,15 @@ function filterEvents() {
         }
 
         // Filter by selected date
-        function filterByDate(selectedDate) {
-            if (selectedDate) {
-                const dateSection = document.querySelector('.date-section[data-date="' + selectedDate + '"]');
-                if (dateSection) {
-                    dateSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-
-                const allDateSections = document.querySelectorAll('.date-section');
-                allDateSections.forEach(section => {
-                    if (section.dataset.date === selectedDate) {
-                        section.style.display = '';
-                    } else {
-                        section.style.display = 'none';
-                    }
-                });
-
-                const visibleSections = document.querySelectorAll('.date-section:not([style*="display: none"])');
-                document.getElementById('no-results').classList.toggle('hidden', visibleSections.length > 0);
-
-                // Update dashboard with filtered events for this date
-                const filteredEvents = events.filter(event => event.date === selectedDate);
-                updateStats(filteredEvents);
-
-                // Auto-bookmark all filtered events
-                bookmarkAllFiltered(filteredEvents);
-            } else {
-                // Show all dates - reset filter
-                const allDateSections = document.querySelectorAll('.date-section');
-                allDateSections.forEach(section => {
-                    section.style.display = '';
-                });
-                document.getElementById('no-results').classList.add('hidden');
-
-                // Also re-apply other filters and update stats with all events
-                filterEvents();
+        function filterByDate(selectedDate, fromUser = true) {
+            populateColumnFilters();
+            filterEvents();
+            if (selectedDate && fromUser) {
+                // Auto-bookmark all events of the chosen date (only when the visitor picks it)
+                bookmarkAllFiltered(events.filter(event => event.date === selectedDate));
             }
+            const sched = document.getElementById('column-filters') || document.getElementById('schedule');
+            if (fromUser && sched) sched.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         
@@ -6704,13 +6730,15 @@ function filterEvents() {
             const colGenreFilter = document.getElementById('filter-genre-col')?.value || '';
             const colArtistFilter = document.getElementById('filter-artist')?.value || '';
             const colEntryFilter = document.getElementById('filter-entry')?.value || '';
+            const colDateFilter = document.getElementById('date-filter')?.value || '';
 
             return events.filter(event => {
                 const eventSabha = event.sabha || event.venue;
+                if (colDateFilter && event.date !== colDateFilter) return false;
                 if (colTimeFilter && event.time_start !== colTimeFilter) return false;
                 if (colSabhaFilter && eventSabha !== colSabhaFilter) return false;
                 if (colFestivalFilter && (event.festival || getFestivalName(event.sabha)) !== colFestivalFilter) return false;
-                if (colVenueFilter && getVenueName(event.venue_loc) !== colVenueFilter) return false;
+                if (colVenueFilter && event.venue_loc !== colVenueFilter) return false;
                 if (colPlaceFilter && getPlaceName(event.venue_loc || event.venue) !== colPlaceFilter) return false;
                 if (colGenreFilter && getGenreDisplayName(event.genre) !== getGenreDisplayName(colGenreFilter)) return false;
                 if (colArtistFilter && event.main_artist !== colArtistFilter) return false;
@@ -6923,9 +6951,14 @@ function filterEvents() {
                 setTimeout(() => jumpToDate(urlDate), 100);
             }
 
-            // Initial render
-            filterEvents();
+            // Initial render: open on today's date (India time) if it has events
             populateDateFilter();
+            if (!urlDate) {
+                const todayIST = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+                const dateSel = document.getElementById('date-filter');
+                if (dateSel && [...dateSel.options].some(o => o.value === todayIST)) dateSel.value = todayIST;
+            }
+            filterEvents();
             updateBookmarkCount();
             updateFilterHighlights();
 
