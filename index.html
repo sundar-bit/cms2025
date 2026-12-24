@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chennai Music Season 2026-27 | Margazhi Utsavam</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Primary Meta Tags -->
     <meta name="title" content="Chennai Music Season 2026-27 | Margazhi Utsavam">
     <meta name="description" content="2,910 events, 88 sabhas, 1,837 artists so far. Filter by date, time, artist, genre. Save & share your schedule on WhatsApp.">
@@ -965,6 +969,7 @@
         }
         .filter-search:focus { outline: none; border-color: var(--gold); }
         .city-filter-select { margin-right: 6px; }
+        .ticket-icon { font-size: 0.95em; margin-left: 2px; }
         .date-filter-item { flex-wrap: wrap; gap: 4px; }
         .date-to-label { color: var(--bright-gold); font-size: 0.8rem; margin: 0 2px; }
         .acc-line { display: block; font-size: 0.85em; color: #5a4a3a; margin-top: 2px; }
@@ -5556,7 +5561,7 @@
 
                     html += `
                                 <tr>
-                                    <td class="col-time">${timeDisplay}</td>
+                                    <td class="col-time">${timeDisplay}${event.is_ticketed ? ' <span class="ticket-icon" title="Ticketed" aria-label="Ticketed">🎟️</span>' : ''}</td>
                                     <td class="col-sabha"><span class="badge badge-small ${getVenueBadgeClass(event.sabha || event.venue)}">${getVenueName(event.sabha || event.venue)}</span></td>
                                     <td class="col-festival">${event.festival || getFestivalName(event.sabha || event.venue, event.genre)}</td>
                                     <td class="col-venue">${getVenueLocName(event.venue_loc)}${getMapLink(event.venue_loc)}</td>
@@ -5585,7 +5590,7 @@
                     html += `
                             <div class="mobile-card">
                                 <div class="mobile-card-header">
-                                    <span class="mobile-card-time">${timeDisplay}</span>
+                                    <span class="mobile-card-time">${timeDisplay}${event.is_ticketed ? ' <span class="ticket-icon" title="Ticketed" aria-label="Ticketed">🎟️</span>' : ''}</span>
                                     <div class="mobile-card-badges">
                                         <span class="badge badge-small ${getGenreBadgeClass(event.genre)}">${getGenreName(event.genre)}</span>
                                     </div>
@@ -6165,7 +6170,7 @@
                 return toMinutes(a) - toMinutes(b);
             });
             // Sabhas in alphabetical order of their names
-            const sabhas = [...new Set(events.map(e => e.sabha))].sort((a, b) =>
+            const sabhas = [...new Set(events.map(e => e.sabha || e.venue).filter(Boolean))].sort((a, b) =>
                 (getSabhaDisplayName(a) || a).localeCompare(getSabhaDisplayName(b) || b));
             // Sort festivals by corresponding sabha chronological order
             const festivalSabhaMap = {};
@@ -6318,8 +6323,8 @@ function filterEvents() {
                 }
 
                 // Column filters
-                if (colTimeFilter && event.time_start !== colTimeFilter) return false;
-                if (colSabhaFilter && event.sabha !== colSabhaFilter) return false;
+                if (colTimeFilter && formatTimeWithZero(event.time_start) !== colTimeFilter) return false;
+                if (colSabhaFilter && (event.sabha || event.venue) !== colSabhaFilter) return false;
                 if (colFestivalFilter && (event.festival || getFestivalName(event.sabha)) !== colFestivalFilter) return false;
                 if (colVenueFilter && event.venue_loc !== colVenueFilter) return false;
                 if (colPlaceFilter && getPlaceName(event.venue_loc || event.venue) !== colPlaceFilter) return false;
@@ -6845,7 +6850,7 @@ function filterEvents() {
             return events.filter(event => {
                 const eventSabha = event.sabha || event.venue;
                 if (colDateFilter && !inDateRange(event.date)) return false;
-                if (colTimeFilter && event.time_start !== colTimeFilter) return false;
+                if (colTimeFilter && formatTimeWithZero(event.time_start) !== colTimeFilter) return false;
                 if (colSabhaFilter && eventSabha !== colSabhaFilter) return false;
                 if (colFestivalFilter && (event.festival || getFestivalName(event.sabha)) !== colFestivalFilter) return false;
                 if (colVenueFilter && event.venue_loc !== colVenueFilter) return false;
