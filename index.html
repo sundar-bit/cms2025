@@ -957,6 +957,7 @@
         .column-filters-table th:nth-child(9) { width: 55px; }
         .column-filters-table th:nth-child(10) { width: 50px; }
         .column-filters-table th { vertical-align: bottom; }
+        .column-filters-container.collapsed { display: none; }
         .filter-search {
             width: 100%; box-sizing: border-box; margin-bottom: 4px; padding: 4px 4px;
             font-size: 0.75rem; border: 1px solid rgba(212,175,55,0.3); border-radius: 4px;
@@ -977,8 +978,9 @@
         }
         @media (max-width: 560px) {
             .column-filters-table th { width: calc(50% - 3px) !important; }
-            .column-filter { font-size: 0.85rem; padding: 6px 2px; }
-            .filter-search { font-size: 0.85rem; padding: 5px; }
+            .column-filter { font-size: 16px; padding: 6px 2px; }
+            .filter-search { font-size: 16px; padding: 5px; }
+            .date-filter-select { font-size: 16px; }
         }
 
         .events-table {
@@ -1885,7 +1887,7 @@
                 <th><select id="filter-place" class="column-filter"><option value="">All Areas</option></select></th>
                 <th><select id="filter-genre-col" class="column-filter"><option value="">All Genres</option></select></th>
                 <th><input type="search" class="filter-search" data-for="filter-artist" placeholder="Type artist…" aria-label="Type artist…" autocomplete="off"><select id="filter-artist" class="column-filter"><option value="">All Artists</option></select></th>
-                <th><select id="filter-details" class="column-filter"><option value="">All Details</option></select></th>
+                <th></th>
                 <th><select id="filter-entry" class="column-filter"><option value="">All Entry</option></select></th>
                 <th></th>
             </tr>
@@ -6953,7 +6955,10 @@ function filterEvents() {
 
             // Initial render: open on today's date (India time) if it has events
             populateDateFilter();
-            if (!urlDate) {
+            if (urlDate) {
+                const dateSel = document.getElementById('date-filter');
+                if (dateSel && [...dateSel.options].some(o => o.value === urlDate)) dateSel.value = urlDate;
+            } else {
                 const todayIST = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
                 const dateSel = document.getElementById('date-filter');
                 if (dateSel && [...dateSel.options].some(o => o.value === todayIST)) dateSel.value = todayIST;
@@ -6982,7 +6987,7 @@ function filterEvents() {
 
     // Toggle mobile filters
     function toggleMobileFilters() {
-        const controls = document.querySelector('.controls');
+        const controls = document.getElementById('column-filters');
         const toggle = document.querySelector('.mobile-filter-toggle');
         if (controls && toggle) {
             controls.classList.toggle('collapsed');
