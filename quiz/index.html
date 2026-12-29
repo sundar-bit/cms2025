@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Quizzes | KarnatikBuzz</title>
+<meta name="description" content="Every KarnatikBuzz daily quiz question of the Chennai Music Season 2026-27, with the answers.">
+<link rel="canonical" href="https://karnatikbuzz.com/quiz/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karnatikbuzz.com/quiz/">
+<meta property="og:title" content="KarnatikBuzz Quiz: all the questions so far">
+<meta property="og:description" content="Every daily quiz question of the Chennai Music Season 2026-27. Try each one, then see the answer.">
+<meta property="og:image" content="https://karnatikbuzz.com/og-image-2026-27.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --maroon:#800020; --deep:#5C0015; --gold:#D4AF37; --bright:#FFD700; --cream:#FFF8E7; --ink:#333; --line:#E5D9BC; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans',sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; }
+h1,h2 { font-family:'Cormorant Garamond',serif; line-height:1.15; text-wrap:balance; }
+a { color:var(--maroon); }
+[hidden] { display:none !important; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.top { background:linear-gradient(135deg,var(--maroon),var(--deep)); color:var(--cream); border-bottom:3px solid var(--gold); padding:14px 20px 30px; }
+.top>* { max-width:760px; }
+.top>*, main { margin-left:auto; margin-right:auto; }
+.top nav a { color:var(--cream); font-size:.9rem; display:inline-block; padding:6px 0; }
+.top h1 { color:var(--bright); font-size:clamp(2.2rem,6vw,3.4rem); margin-top:14px; }
+.top .tag { margin-top:6px; }
+main { max-width:800px; padding:28px 20px 60px; }
+.today { background:#FFF4D6; border:1px solid var(--gold); border-radius:8px; padding:18px 20px; margin-bottom:34px; }
+.today h2 { color:var(--maroon); font-size:1.6rem; }
+.today .q { font-size:1.08rem; margin:6px 0 10px; }
+.today .how { font-size:.92rem; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--gold); }
+.bar h2 { color:var(--maroon); font-size:1.9rem; }
+button { font:inherit; font-size:.92rem; padding:9px 16px; border:1px solid var(--maroon); border-radius:6px; background:#fff; color:var(--maroon); font-weight:600; cursor:pointer; }
+button:hover { background:var(--maroon); color:var(--cream); }
+.list { list-style:none; }
+.list li { padding:18px 0; border-bottom:1px solid var(--line); }
+.date { font-size:.85rem; font-weight:600; color:#6B5310; }
+.q { font-weight:600; }
+summary { cursor:pointer; color:var(--maroon); font-size:.92rem; padding:8px 0 4px; width:fit-content; }
+.ans { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 14px; margin-top:4px; }
+.ans b { color:var(--deep); }
+.ans span { display:block; font-size:.88rem; color:#5E4E45; }
+.close { margin-top:30px; }
+</style>
+</head>
+<body>
+<header class="top">
+<nav><a href="../">← Chennai Music Season 2026-27</a></nav>
+<h1>KarnatikBuzz Quiz</h1>
+<p class="tag">Every question asked so far. Try each one before you see the answer.</p>
+</header>
+<main>
+<section class="today" id="today" hidden>
+<h2>Today’s quiz</h2>
+<p class="q" id="today-q"></p>
+<p class="how" id="today-how"></p>
+</section>
+<div class="bar"><h2 id="count">Past quizzes</h2><button type="button" id="all">Show all answers</button></div>
+<noscript><p>Please turn on JavaScript to see the quizzes.</p></noscript>
+<ul class="list" id="list"></ul>
+<p class="close"><a href="../">See today’s concerts on KarnatikBuzz</a></p>
+</main>
+<!-- Past quizzes saved in this page. Newer ones are read from the "const quiz = [...]" line in the
+     home page each time this page opens, so adding the daily quiz there updates this page too. -->
+<script type="application/json" id="saved">
+[
+{"date": "2026-12-12", "question": "What is the theme of this year's Lecdem Mela at the Tagore NDFC Auditorium (Adyar Music College campus)?", "answer": "Manodharma (Lecdem Mela 2026 by Sruti & The Music Forum, 15-16 Dec)"},
+{"date": "2026-12-13", "question": "What is the name of Lasya's music festival this Margazhi?", "answer": "OhMaRgazhi 2026"},
+{"date": "2026-12-15", "question": "The Music Academy inaugurates its annual conference and concerts today at 5 PM. Which edition is it this year?", "answer": "The 100th Annual Conference and Concerts (Music Academy, inauguration on 15 December)"},
+{"date": "2026-12-16", "question": "Margazhi begins today. Who is giving the daily Thiruppavai discourse at Vani Mahal at 7 every morning?", "answer": "Dr. N. Venkatesh Swami (Sri Thyaga Brahma Gana Sabha, daily from 16 December to 14 January)"},
+{"date": "2026-12-17", "question": "Abhishek Raghuram performs a jugalbandi (a duet between two musicians) with Soumik Datta at Krishna Gana Sabha today at 4 PM. Which instrument does Soumik Datta play?", "answer": "Sarod (Krishna Gana Sabha, 70th Margazhi Mela)"},
+{"date": "2026-12-18", "question": "Kalakshetra opens its 73rd Annual Art Festival this evening at 6 PM with a dance drama. Which dance drama is it?", "answer": "Rukmini Kalyanam (Kalakshetra Foundation, 73rd Annual Art Festival)"},
+{"date": "2026-12-19", "question": "Ashwath Narayanan's Soulfest concert this evening at M.S. Subbulakshmi Arangam carries a special title, honouring a legend's style. What is the title?", "answer": "The KVN Legacy (Soulfest 2026, 6 PM)"},
+{"date": "2026-12-20", "question": "Visakha Hari presents a harikatha at Bharat Kalachar this evening at 7 PM. What is the title of her harikatha?", "answer": "Sri Ranga Mahathmyam (Bharat Kalachar, 38th Marghazhi Mahotsav)"},
+{"date": "2026-12-21", "question": "Shobana Bhalchandra presents her Bharatanatyam production 'Aham Pravahini' at Kartik Fine Arts this evening at 5:30 PM. Who composed the music for it?", "answer": "Embar Kannan (Kartik Fine Arts, 52nd Year Art Festival, Bharatiya Vidya Bhavan)"},
+{"date": "2026-12-22", "question": "Archana Mahesh's Bharatanatyam at Kartik Fine Arts this evening at 7 PM presents the Ramayanam of one of the Alwars. Which Alwar?", "answer": "Kulasekara Alwar ('Kulasekara Alwarin Sri Ramayanam', Kartik Fine Arts, 52nd Year Art Festival)"},
+{"date": "2026-12-23", "question": "Bharat Kalachar holds a special '102 Night' this evening at 6:30 PM in honour of a legendary playback singer. Who is it?", "answer": "Mohammed Rafi ('Mohammed Rafi 102 Night' by Prasan Rao and Jaya Rajagopal Party, Bharat Kalachar)"},
+{"date": "2026-12-24", "question": "Dr. Jayanthi Kumaresh's lec-dem at the Music Academy this morning at 8:10 AM traces a journey through the legacy of two veena greats. Name either of them.", "answer": "Vidvan S. Balachander and Smt. Padmavathy Ananthagopalan ('Pathbreakers and Parampara', Music Academy)"},
+{"date": "2026-12-25", "question": "Dr. Padma Subrahmanyam presents a Bharathanrityam programme at Bharat Kalachar this evening at 7:15 PM as a tribute to a great Tamil poet. Which poet?", "answer": "Subramania Bharathi ('Bharathikku Anjali', Bharat Kalachar, 7:15 PM)"},
+{"date": "2026-12-26", "offsite": true, "question": "Lalgudi G. J. R. Krishnan & Lalgudi Vijayalakshmi play a violin duet at 6:30 PM today at the Valayapatti Kaashyap Naadhalaya festival. For which Tamil film did their father, Lalgudi Jayaraman, win the National Film Award for Best Music Direction? (The answer is not on this website.)", "answer": "Sringaram (Lalgudi Jayaraman, National Film Award for Best Music Direction)"},
+{"date": "2026-12-27", "offsite": true, "question": "Prince Rama Varma presents 'Carnatic Nottuswarams & More' at 2 PM today at the Carnatic IPL T-20. Which nottuswaram by Muthuswami Dikshitar is set to the tune of 'God Save the King'? (The answer is not on this website.)", "answer": "Santatam Pahimam (Muthuswami Dikshitar's nottuswaram on the tune of 'God Save the King')"},
+{"date": "2026-12-28", "question": "Dushyanth Sridhar's upanyasam at Arangam 360 this evening at 6:30 PM takes its title from a line of Andal's Thiruppavai. What is the title?", "answer": "Ongi Ulagalandha Uthaman (Dushyanth Sridhar, Arangam 360, 6:30 PM)"},
+{"date": "2026-12-29", "question": "Prof. B. Balasubramaniyan's concert at 7 PM today (Carnatica & Sri Parthasarathy Swami Sabha) honours the birth centenary of a great flautist and teacher. Who?", "answer": "Prof. T. Viswanathan (Prof. T. Viswanathan Centenary Concert, 7 PM)"}
+]
+</script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const saved = JSON.parse($('saved').textContent);
+  const istDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());   // YYYY-MM-DD
+  const nice = d => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T00:00:00Z'));
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  let showAll = false;
+
+  function render(live) {
+    const byDate = {};
+    saved.concat(live).forEach(q => { byDate[q.date] = q; });   // the home page's wording wins
+    const today = istDate(), quizzes = Object.values(byDate).sort((a, b) => a.date < b.date ? 1 : -1);
+    const now = quizzes.find(q => q.date === today), past = quizzes.filter(q => q.date < today);   // today's answer is never shown
+    $('today').hidden = !now;
+    if (now) {
+      $('today-q').textContent = now.question;
+      $('today-how').textContent = (now.offsite ? 'Find the answer' : 'The answer is on this site. Find it') + ' and reply in the KarnatikBuzz WhatsApp group. The answer appears here tomorrow.';
+    }
+    $('count').textContent = past.length + ' past quizzes';
+    const open = new Set([...document.querySelectorAll('#list details[open]')].map(d => d.dataset.date));
+    $('list').replaceChildren(...past.map(q => {
+      const li = el('li'), det = el('details'), ans = el('p', 'ans');
+      const m = /^(.+?) \((.+)\)$/.exec(q.answer);
+      ans.append(el('b', '', m ? m[1] : q.answer));
+      if (m) ans.append(el('span', '', m[2]));
+      det.dataset.date = q.date;
+      det.open = showAll || open.has(q.date);
+      det.append(el('summary', '', 'Answer'), ans);
+      li.append(el('p', 'date', nice(q.date)), el('p', 'q', q.question.replace(/ \(The answer is not on this website\.\)$/, '')), det);
+      return li;
+    }));
+  }
+
+  $('all').addEventListener('click', () => {
+    showAll = !showAll;
+    document.querySelectorAll('#list details').forEach(d => { d.open = showAll; });
+    $('all').textContent = showAll ? 'Hide all answers' : 'Show all answers';
+  });
+  render([]);
+  fetch('../', { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(html => {
+    const m = /const quiz = (\[\{"date"[\s\S]*?\}\]);\r?\n/.exec(html);
+    if (!m) throw new Error('quiz list not found in the home page');
+    render(JSON.parse(m[1]));
+  }).catch(err => console.warn('Latest quizzes:', err));
+})();
+</script>
+</body>
+</html>

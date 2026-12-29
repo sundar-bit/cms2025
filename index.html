@@ -1833,6 +1833,8 @@
         .quiz-ticker .today-ticker-label { background: var(--temple-red); color: #fff; }
         .quiz-ticker-item { padding: 0 22px; border-right: 1px solid rgba(160, 30, 30, 0.35); }
         .quiz-ticker-item b { color: var(--temple-red); }
+        .quiz-all { flex: none; display: flex; align-items: center; padding: 0 14px; background: #FFF4D6; border-left: 1px solid rgba(160, 30, 30, 0.35); color: var(--temple-red); font-weight: 700; font-size: 14px; white-space: nowrap; }
+        @media (max-width: 768px) { .quiz-all { padding: 0 10px; } .quiz-all .tq-long { display: none; } }
         /* All three rows: same height and same label width, so the labels line up */
         .today-ticker-label, .support-ticker-label { box-sizing: border-box; width: 230px; justify-content: center; }
         .support-ticker { font-size: 15px; }
@@ -1849,6 +1851,7 @@
         <div class="today-ticker-window" id="quiz-ticker-window" title="Tap or hover to pause">
             <div class="today-ticker-track" id="quiz-ticker-track"></div>
         </div>
+        <a class="quiz-all" href="quiz/" aria-label="All quizzes so far">All<span class="tq-long">&nbsp;quizzes</span>&nbsp;›</a><!-- Link to the quiz page (quiz/) -->
     </div>
     <script>
     (function () {
