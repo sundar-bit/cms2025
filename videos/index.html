@@ -60,8 +60,29 @@ main { max-width:1160px; padding:28px 20px 60px; }
 </style>
 </head>
 <body>
+<!-- Site menu: the same on every page; when adding a page, add it to all of them -->
+<style>
+.site-menu { background:#5C0015; border-bottom:1px solid #D4AF37; font-family:'Noto Sans',sans-serif; }
+.site-menu ul { display:flex; justify-content:safe center; overflow-x:auto; list-style:none; margin:0; padding:0; scrollbar-width:none; }
+.site-menu ul::-webkit-scrollbar { display:none; }
+.site-menu li { flex:none; margin:0; padding:0; }
+.site-menu a { display:block; padding:12px 16px 9px; font-size:15px; line-height:20px; color:#FFF8E7; text-decoration:none; white-space:nowrap; border-bottom:3px solid transparent; }
+.site-menu a:hover { color:#FFD700; }
+.site-menu a:focus-visible { outline:2px solid #FFD700; outline-offset:-3px; }
+.site-menu a[aria-current] { color:#FFD700; font-weight:600; border-bottom-color:#FFD700; }
+@media (max-width:640px) { .site-menu ul { justify-content:safe space-around; } .site-menu a { padding:12px clamp(5px,1.7vw,12px) 9px; font-size:13.5px; } }
+@media (max-width:350px) { .site-menu a { padding-left:4px; padding-right:4px; font-size:13px; } }
+@media print { .site-menu { display:none; } }
+</style>
+<nav class="site-menu" aria-label="KarnatikBuzz pages"><ul>
+<li><a href="../">Concerts</a></li>
+<li><a href="../quiz/">Quiz</a></li>
+<li><a href="../duos/">Duos</a></li>
+<li><a href="./" aria-current="page">YouTube</a></li>
+<li><a href="../survey/">Survey</a></li>
+<li><a href="../2025/">2025-26</a></li>
+</ul></nav>
 <header class="top">
-<nav><a href="../">← Chennai Music Season 2026-27</a></nav>
 <h1>Carnatic Music for Common Man</h1>
 <p class="tag">You need not know the music to enjoy it</p>
 <p class="by">A YouTube channel by Dr. Sundararaman Chintamani · Mostly in Tamil</p>
