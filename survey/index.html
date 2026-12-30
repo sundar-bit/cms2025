@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasikas' Venue Survey | KarnatikBuzz</title>
+<meta name="description" content="Rate the Chennai sabha venues you have visited, from sound and seating to the canteen.">
+<link rel="canonical" href="https://karnatikbuzz.com/survey/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karnatikbuzz.com/survey/">
+<meta property="og:title" content="Rasikas' Venue Survey">
+<meta property="og:description" content="Rate the Chennai sabha venues you have visited, from sound and seating to the canteen.">
+<meta property="og:image" content="https://karnatikbuzz.com/og-image-2026-27.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme:light; --maroon:#800020; --deep:#5C0015; --gold:#D4AF37; --bright:#FFD700; --cream:#FFF8E7; --ink:#333; --line:#E5D9BC; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans',sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; }
+h1,h2,h3 { font-family:'Cormorant Garamond',serif; line-height:1.15; text-wrap:balance; }
+a { color:var(--maroon); }
+[hidden] { display:none !important; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.top { background:linear-gradient(135deg,var(--maroon),var(--deep)); color:var(--cream); border-bottom:3px solid var(--gold); padding:14px 20px 30px; }
+.top>* { max-width:760px; }
+.top>*, main { margin-left:auto; margin-right:auto; }
+.top nav a { color:var(--cream); font-size:.9rem; display:inline-block; padding:6px 0; }
+.top h1 { color:var(--bright); font-size:clamp(2.2rem,6vw,3.4rem); margin-top:14px; }
+.top .tag { margin-top:6px; }
+main { max-width:800px; padding:28px 20px 60px; }
+.how { background:#FFF4D6; border:1px solid var(--gold); border-radius:8px; padding:18px 20px; margin-bottom:34px; }
+.how h2 { color:var(--maroon); font-size:1.6rem; margin-bottom:6px; }
+.how p+p { margin-top:6px; }
+.bar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; padding-bottom:12px; border-bottom:1px solid var(--gold); }
+.bar h2 { color:var(--maroon); font-size:1.9rem; }
+.list { list-style:none; }
+.list>li { border-bottom:1px solid var(--line); }
+summary { cursor:pointer; list-style:none; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; align-items:center; padding:16px 0; }
+summary::-webkit-details-marker { display:none; }
+summary h3 { color:var(--deep); font-size:1.5rem; }
+summary .by { font-size:.86rem; color:#5E4E45; }
+.state { font-size:.88rem; font-weight:600; color:var(--maroon); border:1px solid var(--maroon); border-radius:6px; background:#fff; padding:8px 14px; white-space:nowrap; }
+.state.done { background:var(--maroon); color:var(--cream); }
+.rate { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 18px 16px; margin-bottom:20px; }
+fieldset { border:0; border-bottom:1px solid var(--line); padding:12px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; }
+legend { float:left; font-weight:600; font-size:.96rem; flex:1 1 250px; }
+.nums { display:flex; gap:6px; }
+.nums label { position:relative; cursor:pointer; }
+.nums input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.nums span { display:grid; place-items:center; width:46px; height:44px; border:1px solid #A08A55; border-radius:6px; font-weight:600; color:var(--deep); background:#fff; }
+.nums input:checked+span { background:var(--maroon); border-color:var(--maroon); color:var(--cream); }
+.nums input:focus-visible+span { outline:3px solid var(--gold); outline-offset:2px; }
+@media (hover:hover) { .nums label:hover input:not(:checked)+span { background:#FFF4D6; } }
+button { font:inherit; font-weight:600; padding:11px 20px; border:1px solid var(--maroon); border-radius:6px; background:#fff; color:var(--maroon); cursor:pointer; }
+button:disabled { opacity:.6; cursor:default; }
+button:hover, button.main { background:var(--maroon); color:var(--cream); }
+button.main:hover { background:var(--deep); }
+.rate button { margin-top:16px; }
+.msg { margin-top:12px; font-weight:600; color:var(--maroon); }
+.msg:empty { display:none; }
+fieldset:disabled .nums input { cursor:default; }
+fieldset:disabled input:not(:checked)+span { opacity:.45; }
+@media (max-width:520px) { .nums { width:100%; } .nums label { flex:1; } .nums span { width:100%; } .rate button { width:100%; } }
+</style>
+</head>
+<body>
+<header class="top">
+<nav><a href="../">← Chennai Music Season 2026-27</a></nav>
+<h1>Rasikas’ Venue Survey</h1>
+<p class="tag">Which sabha halls serve rasikas best? Rate the ones you have visited.</p>
+</header>
+<main>
+<section class="how">
+<h2>How to take part</h2>
+<p>Tap a venue you have visited and rate it from <b>1 (poor)</b> to <b>5 (excellent)</b>. Then tap <b>Submit</b> under that venue.</p>
+<p>Skip any venue you have not visited, and any question you are not sure about. We do not ask for your name.</p>
+</section>
+<div class="bar"><h2 id="count"></h2><p id="done" aria-live="polite"></p></div>
+<noscript><p>Please turn on JavaScript to take the survey.</p></noscript>
+<ul class="list" id="list"></ul>
+</main>
+<script>
+{
+  // The web app link of the Google Sheet.
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyjlxG2pisWQkQpbfHNzUwXknIrTkUxgqW1iQWKyoIStfm5LnVyhZNUj2nupFtsJ0l7/exec';
+  // To drop a question, delete its line. The Google Sheet then leaves its column blank.
+  const ASPECTS = [
+    ['sound', 'Sound quality and acoustics'],
+    ['seating', 'Seating comfort and view of the stage'],
+    ['ac', 'Air conditioning'],
+    ['canteen', 'Canteen'],
+    ['parking', 'Parking and public transport'],
+    ['clean', 'Cleanliness and restrooms'],
+    ['seniors', 'Access for senior citizens'],
+    ['tickets', 'Ticket price and booking'],
+  ];
+  const VENUES = [
+    ['ma', 'Music Academy halls', '', 'Music Academy'],
+    ['ngs', 'Narada Gana Sabha halls', '', 'Narada Gana Sabha, Kartik Fine Arts, Carnatica & Sri Parthasarathy Swami Sabha'],
+    ['vb', 'Vidya Bharathi', 'Mylapore', 'Sri Parthasarathy Swami Sabha'],
+    ['kgs', 'Krishna Gana Sabha halls', 'T. Nagar', 'Krishna Gana Sabha, Integrated Academy of Performing Arts'],
+    ['tag', 'TAG MFAC Auditorium', 'Mylapore', 'Mylapore Fine Arts Club'],
+    ['rrs', 'Rasika Ranjani Sabha halls', 'Mylapore', 'Brahma Gana Sabha with R.R. Sabha, Trinity Arts Festival'],
+    ['bvb', 'Bharatiya Vidya Bhavan', 'Mylapore', 'Kartik Fine Arts, Bharatiya Vidya Bhavan, Sri Parthasarathy Swami Sabha, SciArtsRUs'],
+    ['vani', 'Vani Mahal', 'T. Nagar', 'Sri Thyaga Brahma Gana Sabha'],
+    ['ygp', 'Sri YGP Auditorium', 'T. Nagar', 'Bharat Kalachar'],
+    ['ekn', 'Ethiraja Kalyana Nilayam', 'Alwarpet', 'Indian Fine Arts Society'],
+    ['dak', 'Dakshinamurthy Hall, P.S. High School', 'Mylapore', 'Brahma Gana Sabha'],
+    ['kam', 'Kamarajar Arangam', 'Teynampet', 'Lakshman Sruthi, Abbas Cultural'],
+  ];
+  const KEY = 'kb-venue-survey-2026-27';   // unsent ratings stay on this phone, so a reload loses nothing
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const read = (k, none) => { try { return JSON.parse(localStorage.getItem(k)) || none; } catch (e) { return none; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let ratings = read(KEY, {});   // { venueId: { aspectId: 1..5 } }
+  const save = () => write(KEY, ratings);
+  // A random code, not linked to the person, so that one phone does not count twice for a venue.
+  const phone = read(KEY + '-phone', '') || 'p' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  write(KEY + '-phone', phone);
+  const given = v => ASPECTS.filter(([a]) => ratings[v]?.[a]);
+  const states = {}, submitted = new Set(read(KEY + '-submitted', []));
+
+  function refresh() {
+    VENUES.forEach(([v]) => {
+      const n = given(v).length;
+      states[v].textContent = submitted.has(v) ? 'Submitted' : n ? n + ' of ' + ASPECTS.length + ' rated' : 'Rate';
+      states[v].classList.toggle('done', submitted.has(v));
+    });
+    const n = submitted.size;
+    $('done').textContent = n ? 'You have submitted ' + n + (n === 1 ? ' venue' : ' venues') : '';
+  }
+
+  $('count').textContent = VENUES.length + ' venues';
+  $('list').append(...VENUES.map(([v, name, area, hosts], i) => {
+    const li = el('li'), det = el('details'), sum = el('summary'), head = el('div'), box = el('div', 'rate'), msg = el('p', 'msg');
+    msg.setAttribute('role', 'status');
+    head.append(el('h3', '', (i + 1) + '. ' + name), el('p', 'by', (area ? area + ' · ' : '') + hosts));
+    states[v] = el('span', 'state');
+    sum.append(head, states[v]);
+    ASPECTS.forEach(([a, label]) => {
+      const fs = el('fieldset'), nums = el('div', 'nums');
+      for (let i = 1; i <= 5; i++) {
+        const lab = el('label'), inp = el('input');
+        Object.assign(inp, { type: 'radio', name: v + '-' + a, id: v + '-' + a + '-' + i, value: i, checked: ratings[v]?.[a] === i });
+        inp.setAttribute('aria-label', i + (i === 1 ? ', poor' : i === 5 ? ', excellent' : ''));
+        inp.addEventListener('click', () => {
+          if (ratings[v]?.[a] === i) { inp.checked = false; delete ratings[v][a]; }   // tapping the chosen number again removes it
+          else (ratings[v] ??= {})[a] = i;
+          msg.textContent = '';
+          save(); refresh();
+        });
+        lab.append(inp, el('span', '', String(i)));
+        nums.append(lab);
+      }
+      fs.append(el('legend', '', label), nums);
+      box.append(fs);
+    });
+    const send = el('button', 'main', 'Submit');
+    send.type = 'button';
+    const lock = () => {
+      box.querySelectorAll('fieldset').forEach(f => { f.disabled = true; });
+      send.hidden = true;
+      msg.textContent = 'Thank you! Your ratings for ' + name + ' are submitted.';
+    };
+    send.addEventListener('click', async () => {
+      if (!given(v).length) { msg.textContent = 'Please choose at least one rating first.'; return; }
+      const fields = box.querySelectorAll('fieldset');
+      fields.forEach(f => { f.disabled = true; });
+      send.disabled = true; send.textContent = 'Submitting…'; msg.textContent = '';
+      try {
+        // A plain-text body: Google's web apps cannot answer the browser's extra check that a JSON body triggers.
+        const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ venue: v, phone, ratings: ratings[v] }), signal: AbortSignal.timeout(30000) });
+        if (!(await res.json()).ok) throw new Error('not stored');
+      } catch (err) {
+        console.warn('Survey:', err);
+        fields.forEach(f => { f.disabled = false; });
+        msg.textContent = 'Sorry, your ratings could not be submitted. Please check your internet connection and tap Submit again.';
+        return;
+      } finally { send.disabled = false; send.textContent = 'Submit'; }
+      submitted.add(v);
+      write(KEY + '-submitted', [...submitted]);
+      lock();
+      refresh();
+    });
+    if (submitted.has(v)) lock();
+    box.append(send, msg);
+    det.append(sum, box);
+    li.append(det);
+    return li;
+  }));
+  refresh();
+}
+</script>
+</body>
+</html>
