@@ -76,12 +76,13 @@ ul.facts { list-style:none; }
 .site-menu a:focus-visible { outline:2px solid #FFD700; outline-offset:-3px; }
 .site-menu a[aria-current] { color:#FFD700; font-weight:600; border-bottom-color:#FFD700; }
 @media (max-width:640px) { .site-menu ul { justify-content:safe space-around; } .site-menu a { padding:12px clamp(3px,.8vw,12px) 9px; font-size:13px; } }
-@media (max-width:374px) { .site-menu a { padding-left:3px; padding-right:3px; font-size:12.5px; } }
+@media (max-width:400px) { .site-menu a { padding-left:2.5px; padding-right:2.5px; font-size:12px; } .site-menu .wide { display:none; } }
 @media print { .site-menu { display:none; } }
 </style>
 <nav class="site-menu" aria-label="KarnatikBuzz pages"><ul>
-<li><a href="./" aria-current="page">About Me</a></li>
+<li><a href="./" aria-current="page">About<span class="wide"> Me</span></a></li>
 <li><a href="../">Concerts</a></li>
+<li><a href="../today/">Today</a></li>
 <li><a href="../quiz/">Quiz</a></li>
 <li><a href="../duos/">Duos</a></li>
 <li><a href="../videos/">YouTube</a></li>

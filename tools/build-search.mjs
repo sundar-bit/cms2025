@@ -1,6 +1,7 @@
 // Builds everything search engines and AI tools read, from the events list in index.html:
 //   concerts/index.html, concerts/<date>/index.html  plain listings, with schema.org event labels
 //   index.html                                       only the part between the "search-listing" markers
+//   today/index.html                                 "Carnatic concerts in Chennai today", always at one address
 //   sitemap.xml
 // Run after every change to the site, before committing:  node tools/build-search.mjs
 import fs from 'node:fs';
@@ -102,9 +103,11 @@ a{color:var(--maroon)}
 main{padding:24px 20px 60px}
 main ul{list-style:none;margin-top:14px}
 main li{padding:12px 0;border-bottom:1px solid var(--line)}
+section{margin-top:28px}
+h2{color:var(--maroon);font-size:1.7rem}
 .days{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}`;
 const menu = between('<!-- Site menu', '</ul></nav>').replace(' aria-current="page"', '');
-function page({ dir, title, desc, h1, tag, body, labels }) {
+function page({ dir, title, desc, h1, tag, body, labels, here }) {
     const up = '../'.repeat(dir.split('/').length);
     const url = SITE + dir + '/';
     const html = `<!DOCTYPE html>
@@ -130,7 +133,7 @@ ${CSS}
 </style>
 ${labels ? ld(labels) + '\n' : ''}</head>
 <body>
-${menu.replace(/href="(?:\.\/)?([^":]*)"/g, `href="${up}$1"`)}
+${menu.replace(/href="(?:\.\/)?([^":]*)"/g, `href="${up}$1"`).replace(here ? `href="${up}${here}"` : /$^/, m => m.replace(up + here, './') + ' aria-current="page"')}
 <header class="top"><h1>${esc(h1)}</h1><p>${esc(tag)}</p></header>
 <main>
 ${body(up)}
@@ -175,8 +178,76 @@ page({
 // Drop pages of dates that no longer have events
 for (const d of fs.readdirSync(file('concerts'))) if (/^\d{4}-\d\d-\d\d$/.test(d) && !days.has(d)) fs.rmSync(file('concerts/' + d), { recursive: true });
 
-// ---- Home page: the coming days in plain HTML. The page's own script hides this at once and then replaces it.
+// ---- Today's page: made with the current day's list and the next one. When a visitor or Google opens it on a later
+// day (India time), its script brings in the right days from concerts/<date>/, so it needs no daily update.
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+const section = (d, kind) => `<section id="${kind}"${d ? ` data-date="${d}"` : ''}>
+<h2>${kind === 'next-day' ? 'Coming next: ' + longDate(d) : longDate(today)}</h2>
+${d ? `<p><a href="../concerts/${d}/">${longDate(d, false)}: ${plural(days.get(d).length)}</a></p>
+<ul>
+${days.get(d).map(e => item(e)).join('\n')}
+</ul>` : '<p>No concerts are listed for this day.</p>'}
+</section>`;
+page({
+    dir: 'today', here: 'today/',
+    title: 'Carnatic concerts in Chennai today | KarnatikBuzz',
+    desc: "Today's Carnatic music concerts, dance programmes and lectures in Chennai, with times, artists, accompanists, sabhas and venues. Changes every day.",
+    h1: 'Carnatic concerts in Chennai today',
+    tag: 'Music, dance and lectures at the sabhas, in order of time',
+    body: up => `<p class="days"><a href="${up}">Search and filter all concerts</a> <a href="${up}concerts/">All days</a></p>
+<p>For accurate timings, please verify with the respective sabhas.</p>
+<div id="lists">
+${section(days.has(today) ? today : '', 'this-day')}
+${dates.some(d => d > today) ? section(dates.find(d => d > today), 'next-day') : ''}
+</div>
+<script>
+(function () {
+    const dates = ${JSON.stringify(dates)};
+    const box = document.getElementById('lists');
+    const indiaDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const long = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^(\\w+) (\\d)/, '$1, $2');
+    let shown = '${today}';
+    async function fill(id, d, heading, none) {
+        const s = document.createElement('section');
+        s.id = id;
+        s.appendChild(document.createElement('h2')).textContent = heading;
+        const p = s.appendChild(document.createElement('p'));
+        if (!d) { p.textContent = none; return s; }
+        const a = p.appendChild(document.createElement('a'));
+        a.href = '../concerts/' + d + '/';
+        a.textContent = 'See the full list';
+        try {
+            const r = await fetch(a.href);
+            if (!r.ok) throw new Error(r.status);
+            const ul = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main ul');
+            ul.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+            a.textContent = long(d).replace(/^\\w+, /, '') + ': ' + ul.children.length + (ul.children.length === 1 ? ' event' : ' events');
+            s.appendChild(document.importNode(ul, true));
+        } catch (e) { /* the link to the day's page stays */ }
+        return s;
+    }
+    async function roll() {
+        const now = indiaDate();
+        if (now === shown) return;
+        shown = now;
+        box.style.visibility = 'hidden';   // never show an old day as today
+        const next = dates.find(d => d > now);
+        const parts = await Promise.all([
+            fill('this-day', dates.includes(now) && now, long(now), 'No concerts are listed for today.'),
+            next ? fill('next-day', next, 'Coming next: ' + long(next)) : null
+        ]);
+        if (shown !== now) return;
+        box.replaceChildren(...parts.filter(Boolean));
+        box.style.visibility = '';
+    }
+    roll();
+    setInterval(roll, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) roll(); });
+})();
+</script>`
+});
+
+// ---- Home page: the coming days in plain HTML. The page's own script hides this at once and then replaces it.
 const coming = dates.filter(d => d >= today).slice(0, HOME_DAYS);
 const block = `${START}
 <div id="search-listing">
@@ -203,7 +274,7 @@ write('index.html', next);
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' }).trim();
 const old = fs.existsSync(file('sitemap.xml')) ? fs.readFileSync(file('sitemap.xml'), 'utf8') : '';
 const seen = new Map([...old.matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]]));
-const pages = ['', 'about/', 'quiz/', 'duos/', 'videos/', 'survey/', '2025/', 'concerts/', ...dates.map(d => `concerts/${d}/`)];
+const pages = ['', 'about/', 'quiz/', 'duos/', 'videos/', 'survey/', '2025/', 'today/', 'concerts/', ...dates.map(d => `concerts/${d}/`)];
 const urls = pages.map(p => {
     const f = p + 'index.html';
     if (!fs.existsSync(file(f))) throw new Error('Page in the sitemap list does not exist: ' + f);
