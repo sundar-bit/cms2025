@@ -274,7 +274,7 @@ write('index.html', next);
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' }).trim();
 const old = fs.existsSync(file('sitemap.xml')) ? fs.readFileSync(file('sitemap.xml'), 'utf8') : '';
 const seen = new Map([...old.matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]]));
-const pages = ['', 'about/', 'quiz/', 'duos/', 'articles/', 'articles/arts-vs-fine-arts/', 'videos/', 'survey/', '2025/', 'today/', 'concerts/', ...dates.map(d => `concerts/${d}/`)];
+const pages = ['', 'about/', 'quiz/', 'duos/', 'articles/', 'articles/arts-vs-fine-arts/', 'videos/', 'sabha-videos/', 'survey/', '2025/', 'today/', 'concerts/', ...dates.map(d => `concerts/${d}/`)];
 const urls = pages.map(p => {
     const f = p + 'index.html';
     if (!fs.existsSync(file(f))) throw new Error('Page in the sitemap list does not exist: ' + f);
