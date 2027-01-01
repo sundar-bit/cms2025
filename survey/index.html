@@ -63,6 +63,20 @@ button.main:hover { background:var(--deep); }
 .msg:empty { display:none; }
 fieldset:disabled .nums input { cursor:default; }
 fieldset:disabled input:not(:checked)+span { opacity:.45; }
+#results { margin-top:48px; scroll-margin-top:16px; }
+.live { font-size:.92rem; margin:12px 0 4px; }
+.res summary { grid-template-columns:minmax(0,1fr) auto; padding:14px 0; }
+.res summary h3 { font-size:1.35rem; }
+.res .score { font-weight:700; font-size:1.15rem; color:var(--deep); text-align:right; font-variant-numeric:tabular-nums; }
+.res .score small { font-weight:400; font-size:.8rem; color:#5E4E45; }
+.track { background:#EFE3C8; border-radius:4px; height:8px; overflow:hidden; }
+.track i { display:block; height:100%; background:var(--maroon); border-radius:0 4px 4px 0; transition:width .6s; }
+.res summary .track { grid-column:1 / -1; }
+.res dl { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 18px; margin-bottom:18px; }
+.res dl>div { display:grid; grid-template-columns:minmax(0,1fr) 120px 3.2em; gap:12px; align-items:center; padding:7px 0; font-size:.94rem; }
+.res dd { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion:reduce) { .track i { transition:none; } }
+@media (max-width:520px) { .res dl { padding:8px 14px; } .res dl>div { grid-template-columns:minmax(0,1fr) 72px 2.4em; gap:10px; } }
 @media (max-width:520px) { .nums { width:100%; } .nums label { flex:1; } .nums span { width:100%; } .rate button { width:100%; } }
 </style>
 </head>
@@ -102,10 +116,16 @@ fieldset:disabled input:not(:checked)+span { opacity:.45; }
 <h2>How to take part</h2>
 <p>Tap a venue you have visited and rate it from <b>1 (poor)</b> to <b>5 (excellent)</b>. Then tap <b>Submit</b> under that venue.</p>
 <p>Skip any venue you have not visited, and any question you are not sure about. We do not ask for your name.</p>
+<p id="jump" hidden><a href="#results">See the results so far</a></p>
 </section>
 <div class="bar"><h2 id="count"></h2><p id="done" aria-live="polite"></p></div>
 <noscript><p>Please turn on JavaScript to take the survey.</p></noscript>
 <ul class="list" id="list"></ul>
+<section id="results" hidden>
+<div class="bar"><h2>Results so far</h2><p id="total"></p></div>
+<p class="live">Average ratings out of 5 from rasikas who took this survey. Tap a venue to see each question. New ratings appear here by themselves.</p>
+<ul class="list res" id="res"></ul>
+</section>
 </main>
 <script>
 {
@@ -210,6 +230,7 @@ fieldset:disabled input:not(:checked)+span { opacity:.45; }
       write(KEY + '-submitted', [...submitted]);
       lock();
       refresh();
+      load();
     });
     if (submitted.has(v)) lock();
     box.append(send, msg);
@@ -218,6 +239,58 @@ fieldset:disabled input:not(:checked)+span { opacity:.45; }
     return li;
   }));
   refresh();
+
+  // Results: the Google Sheet's script sends only averages and counts. They are read again every 20 seconds while
+  // the page is in view, and straight after this phone submits. The section stays hidden until results arrive.
+  const rows = {}, people = n => n + (n === 1 ? ' rasika' : ' rasikas');
+  const bar = () => { const t = el('div', 'track'), i = el('i'); i.style.width = '0'; t.append(i); return [t, i]; };
+  const setBar = (i, x) => { i.style.width = (x || 0) * 20 + '%'; };
+  $('res').append(...VENUES.map(([v, name], i) => {
+    const li = el('li'), det = el('details'), sum = el('summary'), head = el('div'), dl = el('dl');
+    const by = el('p', 'by'), score = el('p', 'score'), [track, fill] = bar(), cells = {};
+    head.append(el('h3', '', (i + 1) + '. ' + name), by);
+    sum.append(head, score, track);
+    ASPECTS.forEach(([a, label]) => {
+      const row = el('div'), dd = el('dd'), [t, f] = bar();
+      row.append(el('dt', '', label), t, dd);
+      dl.append(row);
+      cells[a] = [dd, f];
+    });
+    rows[v] = { by, score, fill, cells };
+    det.append(sum, dl);
+    li.append(det);
+    return li;
+  }));
+  function showResults(d) {
+    VENUES.forEach(([v]) => {
+      const { n = 0, overall = null, scores = {} } = d.venues[v] || {}, r = rows[v];
+      r.by.textContent = n ? 'Rated by ' + people(n) + (n < 5 ? ' (few ratings so far)' : '') : 'No ratings yet';
+      r.score.replaceChildren(overall ? overall.toFixed(1) : '–', ...(overall ? [el('small', '', ' / 5')] : []));
+      setBar(r.fill, overall);
+      ASPECTS.forEach(([a]) => { r.cells[a][0].textContent = scores[a] ? scores[a].toFixed(1) : '–'; setBar(r.cells[a][1], scores[a]); });
+    });
+    $('total').textContent = 'From ' + people(d.rasikas);
+    const first = $('results').hidden;
+    $('results').hidden = $('jump').hidden = false;
+    if (first && location.hash === '#results') $('results').scrollIntoView();
+  }
+  let timer, busy = false, again = false, fails = 0;
+  async function load() {
+    clearTimeout(timer);
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      const d = await (await fetch(ENDPOINT, { cache: 'no-store', signal: AbortSignal.timeout(20000) })).json();
+      if (!d.results) throw new Error('the script does not send results yet');
+      showResults(d.results);
+      fails = 0;
+    } catch (err) { fails++; console.warn('Results:', err); }   // keep the last results on show and try again later
+    busy = false;
+    if (again) { again = false; load(); }
+    else if (!document.hidden) timer = setTimeout(load, Math.min(20000 * 2 ** fails, 300000));
+  }
+  document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden) load(); });
+  load();
 }
 </script>
 </body>
